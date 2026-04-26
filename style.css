@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: url('/bg.jpg');
+    backdrop-filter: blur(4px);
+    color: #5a3f44; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==================== ตั้งค่าฟอนต์ใหม่ที่เพิ่มเข้ามา ==================== */
+.cursive-text {
+    font-family: 'Great Vibes', cursive; /* ฟอนต์ตัวเขียน */
+    font-size: 46px; /* ฟอนต์แนวนี้ต้องปรับขนาดให้ใหญ่ถึงจะสวย */
+    font-weight: normal;
+    color: #5c3a41;
+}
+
+.sarabun-text {
+    font-family: 'TH Sarabun PSK', 'Sarabun', sans-serif; /* ใช้ TH Sarabun หรือ Sarabun */
+    font-size: 12px; /* ปรับให้ใหญ่ขึ้นเพื่อให้อ่านง่าย */
+    line-height: 1.3;
+}
+
+/* ==================== โครงสร้าง Multi-page ==================== */
+.page {
+    display: none; 
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    transition: opacity 0.5s ease-in-out; 
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* ==================== หน้า 1: Keypad ==================== */
+.dots-container {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #ffb6c1;
+    background-color: transparent;
+    transition: all 0.2s;
+}
+.dot.filled {
+    background-color: #ff6b81; 
+    border-color: #ff6b81;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    padding: 0 10px;
+}
+/* แก้ไขปุ่มกดให้มีกรอบและดูชัดเจนขึ้น */
+.keypad button {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(201, 11, 83, 0.9); /* เพิ่มกรอบสีขาว */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* เพิ่มเงาเบาๆ */
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 15px;
+    color: #d63031;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.keypad button:active {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: scale(0.95);
+}
+
+.shake {
+    animation: shake-animation 0.4s;
+}
+@keyframes shake-animation {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+/* ==================== หน้า 2: ซองจดหมาย ==================== */
+.envelope-wrapper {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #b01a2e; 
+    border-radius: 5px;
+}
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 125px solid #a6172a; 
+    border-right: 125px solid #a6172a; 
+    border-top: 90px solid transparent;
+    border-bottom: 90px solid transparent;
+    z-index: 3;
+}
+.envelope::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 90px solid #8f1223;
+    z-index: 4; 
+}
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 100px solid #d9253d;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+    z-index: 5; 
+}
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background-color: white;
+    border: 2px solid rgba(136, 2, 2, 0.9); /* เพิ่มกรอบสีขาว */
+    padding: 20px;
+    border-radius: 5px;
+    transition: transform 0.8s ease-in-out;
+    z-index: 2; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1; 
+}
+.envelope-wrapper.open .letter {
+    transform: translateY(-80px); 
+    z-index: 2; 
+}
+
+.instruction {
+    margin-top: 20px;
+    font-style: italic;
+    color: #ff6b81;
+}
+
+/* ==================== หน้า 3: นับเวลา ==================== */
+/* แก้ไขให้เวลาแบ่งเป็นกรอบ 4 กล่องแยกกัน */
+.timer-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* ระยะห่างระหว่างกล่อง */
+    margin: 30px 0;
+}
+.time-item {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(201, 11, 83, 0.9); /* เพิ่มกรอบสีขาว */
+    padding: 15px 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    min-width: 70px;
+    text-align: center;
+}
+.time-item span {
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    display: block;
+}
+.time-item p {
+    font-size: 10px;
+    color: #888;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.popup-message {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(201, 11, 83, 0.9); /* เพิ่มกรอบสีขาว */
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+.popup-message.active {
+    transform: scale(1);
+    opacity: 1;
+}
